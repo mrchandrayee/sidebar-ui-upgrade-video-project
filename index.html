@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Sidebar UI Upgrade</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head><body><main class="page">
+<header class="hero"><h1>SIDEBAR UI UPGRADE</h1><p>HTML | CSS | JS</p></header>
+<div class="comparison">
+<section class="side-demo basic-demo">
+<h2>BASIC SIDEBAR UI</h2>
+<aside class="sidebar basic-sidebar">
+<div class="sidebar-heading"><span class="hamburger">☰</span><strong>Menu</strong></div>
+<nav class="nav-list" aria-label="Basic sidebar">
+<button class="nav-item active" data-page="Dashboard"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
+<button class="nav-item" data-page="Users"><span class="nav-icon">♟</span><span>Users</span></button>
+<button class="nav-item" data-page="Projects"><span class="nav-icon">▱</span><span>Projects</span></button>
+<button class="nav-item" data-page="Analytics"><span class="nav-icon">▥</span><span>Analytics</span></button>
+<button class="nav-item" data-page="Messages"><span class="nav-icon">▢</span><span>Messages</span><span class="badge dark">12</span></button>
+<button class="nav-item" data-page="Settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+<button class="nav-item" data-page="Logout"><span class="nav-icon">⇥</span><span>Logout</span></button>
+</nav>
+<p class="page-status" aria-live="polite">Dashboard selected</p>
+</aside>
+</section>
+<section class="side-demo premium-demo">
+<h2>PREMIUM SIDEBAR UI</h2>
+<aside class="sidebar premium-sidebar">
+<div class="brand-heading"><span class="brand-mark">▰</span><strong>CodeWithAV</strong></div>
+<nav class="nav-list" aria-label="Premium sidebar">
+<button class="nav-item active" data-page="Dashboard"><span class="nav-icon">⌂</span><span>Dashboard</span></button>
+<button class="nav-item" data-page="Users"><span class="nav-icon">♟</span><span>Users</span></button>
+<button class="nav-item has-submenu" data-page="Projects" aria-expanded="false"><span class="nav-icon">▱</span><span>Projects</span><span class="chevron">⌄</span></button>
+<div class="submenu" hidden>
+<button data-page="Active"><span>▰</span>Active</button>
+<button data-page="Recent"><span>◴</span>Recent</button>
+<button data-page="Archive"><span>▣</span>Archive</button>
+</div>
+<button class="nav-item" data-page="Analytics"><span class="nav-icon">▥</span><span>Analytics</span></button>
+<button class="nav-item message-item" data-page="Messages"><span class="nav-icon">▢</span><span>Messages</span><span class="badge purple">12</span></button>
+<button class="nav-item" data-page="Settings"><span class="nav-icon">⚙</span><span>Settings</span></button>
+<button class="nav-item" data-page="Logout"><span class="nav-icon">⇥</span><span>Logout</span></button>
+</nav>
+<div class="profile-card">
+<div class="avatar" aria-hidden="true">AC</div>
+<div class="profile-info"><strong>Alex Carter</strong><span>UI/UX Designer</span></div>
+<button class="profile-more" aria-label="Profile menu">⋮</button>
+</div>
+<p class="page-status" aria-live="polite">Dashboard selected</p>
+</aside>
+</section>
+</div>
+<footer>FOLLOW FOR MORE UI INSPIRATION</footer>
+<section class="code-grid">
+<div class="code-window"><div class="window-head"><i></i><i></i><i></i><b>HTML</b></div><pre><code>&lt;aside class="sidebar"&gt;
+  &lt;ul&gt;
+    &lt;li class="active"&gt;
+      &lt;a href="#"&gt;
+        &lt;i class="fa-solid fa-house"&gt;&lt;/i&gt;
+        &lt;span&gt;Dashboard&lt;/span&gt;
+      &lt;/a&gt;
+    &lt;/li&gt;
+    &lt;li&gt;
+      &lt;a href="#"&gt;
+        &lt;i class="fa-solid fa-users"&gt;&lt;/i&gt;
+        &lt;span&gt;Users&lt;/span&gt;
+      &lt;/a&gt;
+    &lt;/li&gt;
+  &lt;/ul&gt;
+&lt;/aside&gt;</code></pre></div>
+<div class="code-window"><div class="window-head"><i></i><i></i><i></i><b>CSS</b></div><pre><code><em>.sidebar li a</em> {
+  height: 48px;
+  padding: 0 16px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border-radius: 14px;
+  color: #202020;
+  transition: .3s;
+}
+<em>.sidebar li a:hover</em> {
+  background: #f4f4f7;
+}
+<em>.sidebar li.active a</em> {
+  background: #222;
+  color: #fff;
+}
+<em>.premium-sidebar .nav-item.active</em> {
+  background: linear-gradient(110deg,#7654f4,#9349f7);
+  color: #fff;
+  box-shadow: 0 7px 18px rgba(117,84,244,.25);
+}</code></pre></div>
+<div class="code-window js-code"><div class="window-head"><i></i><i></i><i></i><b>JavaScript</b></div><pre><code>document.querySelectorAll(".nav-item").forEach(item =&gt; {
+  item.addEventListener("click", () =&gt; {
+    document.querySelectorAll(".nav-item")
+      .forEach(link =&gt; link.classList.remove("active"));
+    item.classList.add("active");
+  });
+});</code></pre></div>
+</section>
+</main><script src="js/app.js"></script></body></html>
